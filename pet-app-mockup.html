@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寵物 App UI 視覺稿</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(145deg, #2a1f14 0%, #3d2b1a 50%, #1a1410 100%);
+    min-height: 100vh;
+    padding: 40px 32px;
+    font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+  }
+
+  .page-title {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .page-title h1 {
+    font-size: 28px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #f5a623, #E86B2C, #f5c842);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+  }
+  .page-title p { color: #a08060; font-size: 14px; font-weight: 600; }
+
+  .screens-grid {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .screen-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .screen-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: #f5a623;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* Phone */
+  .phone {
+    width: 320px;
+    background: #FEFAF4;
+    border-radius: 44px;
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 8px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.8);
+    border: 1px solid rgba(200,170,120,0.3);
+    position: relative;
+  }
+
+  .status-bar {
+    height: 44px;
+    background: #FEFAF4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #6b4c2a;
+  }
+
+  .screen-content { padding-bottom: 0; }
+
+  /* Bottom Nav */
+  .bottom-nav {
+    display: flex;
+    background: rgba(254,250,244,0.97);
+    border-top: 1px solid #f0e0c8;
+    padding: 8px 0 20px;
+  }
+  .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .nav-pill {
+    width: 44px; height: 30px;
+    border-radius: 15px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .nav-pill.active { background: #E86B2C; }
+  .nav-label { font-size: 9px; font-weight: 700; color: #b8956a; }
+  .nav-label.active { color: #E86B2C; }
+
+  /* ===== HOME SCREEN ===== */
+  .home-header {
+    padding: 12px 20px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .greeting-sub { font-size: 12px; color: #b8956a; font-weight: 600; }
+  .greeting-main { font-size: 20px; font-weight: 900; color: #3d2b1a; line-height: 1.2; }
+  .avatar-circle {
+    width: 42px; height: 42px; border-radius: 21px;
+    background: linear-gradient(135deg, #E86B2C, #f5a623);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 4px 12px rgba(232,107,44,0.35);
+  }
+
+  .stats-bar {
+    margin: 6px 20px;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, #3d2b1a, #6b4c2a);
+    border-radius: 18px;
+    display: flex;
+    justify-content: space-between;
+    box-shadow: 0 8px 20px rgba(61,43,26,0.35);
+  }
+  .stat-item { text-align: center; }
+  .stat-value { font-size: 20px; font-weight: 900; }
+  .stat-label { font-size: 9px; color: #b8956a; font-weight: 600; margin-top: 2px; }
+  .stat-divider { width: 1px; background: #5a3d28; }
+
+  .checkin-card {
+    margin: 10px 20px;
+    padding: 16px;
+    background: linear-gradient(135deg, #fff8f0, #fff0e0);
+    border-radius: 18px;
+    border: 2px dashed #f5a623;
+  }
+  .checkin-title { font-size: 12px; font-weight: 700; color: #E86B2C; margin-bottom: 6px; }
+  .checkin-task { font-size: 14px; font-weight: 800; color: #3d2b1a; margin-bottom: 12px; }
+  .tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .tag {
+    font-size: 10px; padding: 4px 10px;
+    background: #fff; border-radius: 100px;
+    border: 1px solid #f0d4b0; color: #6b4c2a; font-weight: 600;
+  }
+  .btn-orange {
+    width: 100%; padding: 11px;
+    background: #E86B2C; color: #fff;
+    border: none; border-radius: 12px;
+    font-size: 13px; font-weight: 800;
+    font-family: inherit;
+    box-shadow: 0 4px 12px rgba(232,107,44,0.4);
+  }
+
+  .feed-label {
+    padding: 6px 20px 10px;
+    font-size: 14px; font-weight: 800; color: #3d2b1a;
+  }
+
+  .feed-card {
+    margin: 0 20px 12px;
+    padding: 14px;
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #f0e4d0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .feed-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .feed-user { display: flex; align-items: center; gap: 8px; }
+  .user-avatar {
+    width: 34px; height: 34px; border-radius: 17px;
+    background: linear-gradient(135deg, #f5a623, #E86B2C);
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  .user-name { font-size: 12px; font-weight: 800; color: #3d2b1a; }
+  .user-time { font-size: 10px; color: #b8956a; }
+  .feed-tag-badge {
+    font-size: 10px; padding: 3px 9px;
+    background: #fff8f0; border-radius: 100px;
+    color: #E86B2C; font-weight: 700;
+    border: 1px solid #f0d4b0;
+  }
+  .feed-photo {
+    height: 100px;
+    background: linear-gradient(135deg, #f9f0e4, #f0e4d0);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px; margin-bottom: 8px;
+  }
+  .feed-caption { font-size: 12px; color: #5a3d28; margin-bottom: 8px; }
+  .feed-footer { display: flex; justify-content: space-between; align-items: center; }
+  .like-btn {
+    padding: 5px 12px; border-radius: 100px;
+    background: #f9f5f0; border: 1px solid #e8ddd0;
+    font-size: 12px; color: #8a6a4a; font-weight: 700; font-family: inherit;
+  }
+  .comment-btn { font-size: 11px; color: #b8956a; }
+
+  /* ===== LEADERBOARD ===== */
+  .lb-header { padding: 12px 20px 8px; }
+  .lb-title { font-size: 22px; font-weight: 900; color: #3d2b1a; }
+  .lb-sub { font-size: 12px; color: #b8956a; font-weight: 600; }
+
+  .tab-row { display: flex; gap: 8px; padding: 8px 20px; }
+  .tab {
+    padding: 5px 13px; border-radius: 100px;
+    font-size: 11px; font-weight: 700;
+    border: none; font-family: inherit;
+  }
+  .tab.active { background: #E86B2C; color: #fff; }
+  .tab.inactive { background: #f0e4d4; color: #8a6a4a; }
+
+  .sponsor-bar {
+    margin: 0 20px 12px;
+    padding: 8px 14px;
+    background: linear-gradient(135deg, #fff8f0, #fff3e8);
+    border-radius: 12px;
+    border: 1px solid #f5d4a8;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .sponsor-left { font-size: 10px; color: #b8956a; font-weight: 600; }
+  .sponsor-right { font-size: 11px; font-weight: 800; color: #E86B2C; }
+
+  .podium {
+    padding: 0 20px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .podium-item { flex: 1; display: flex; flex-direction: column; align-items: center; }
+  .podium-avatar { font-size: 26px; margin-bottom: 3px; }
+  .podium-name { font-size: 10px; font-weight: 800; color: #3d2b1a; }
+  .podium-pts { font-size: 9px; color: #b8956a; margin-bottom: 4px; }
+  .podium-block {
+    width: 100%; border-radius: 8px 8px 0 0;
+    display: flex; align-items: flex-start; justify-content: center;
+    padding-top: 8px; font-size: 18px;
+  }
+
+  .rank-list { padding: 0 20px 8px; }
+  .rank-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px; margin-bottom: 7px;
+    border: 1px solid #f0e4d0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .rank-num { width: 24px; text-align: center; font-size: 14px; font-weight: 900; color: #b8956a; }
+  .rank-avatar {
+    width: 36px; height: 36px; border-radius: 18px;
+    background: linear-gradient(135deg, #f5a623, #E86B2C);
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .rank-info { flex: 1; }
+  .rank-name { font-size: 13px; font-weight: 800; color: #3d2b1a; }
+  .rank-meta { display: flex; gap: 6px; margin-top: 3px; }
+  .rank-region {
+    font-size: 9px; padding: 2px 7px;
+    background: #f0e4d0; border-radius: 100px;
+    color: #8a6a4a; font-weight: 600;
+  }
+  .rank-streak { font-size: 9px; color: #b8956a; }
+  .rank-pts { font-size: 15px; font-weight: 900; color: #E86B2C; }
+
+  /* ===== MATCH ===== */
+  .match-header { padding: 12px 20px 8px; }
+  .match-title { font-size: 22px; font-weight: 900; color: #3d2b1a; }
+  .match-sub { font-size: 12px; color: #b8956a; font-weight: 600; }
+
+  .match-hero {
+    margin: 8px 20px 16px;
+    padding: 18px;
+    background: linear-gradient(135deg, #3d2b1a, #6b3d1a);
+    border-radius: 22px;
+    box-shadow: 0 8px 24px rgba(61,43,26,0.3);
+  }
+  .match-hero-tag { font-size: 10px; color: #f5a623; font-weight: 700; margin-bottom: 8px; }
+  .match-hero-body { display: flex; align-items: center; gap: 14px; }
+  .match-hero-avatar { font-size: 44px; }
+  .match-hero-info { flex: 1; }
+  .match-hero-name { font-size: 17px; font-weight: 900; color: #fff; }
+  .match-hero-meta { font-size: 11px; color: #d4a870; margin-bottom: 8px; }
+  .match-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .match-tag {
+    font-size: 10px; padding: 3px 9px;
+    background: rgba(245,166,35,0.2); border-radius: 100px;
+    color: #f5a623; font-weight: 700; border: 1px solid rgba(245,166,35,0.3);
+  }
+  .match-score { text-align: center; }
+  .match-pct { font-size: 26px; font-weight: 900; color: #f5c842; }
+  .match-pct-label { font-size: 10px; color: #d4a870; }
+
+  .match-section-label {
+    padding: 0 20px 10px;
+    font-size: 13px; font-weight: 800; color: #3d2b1a;
+  }
+
+  .match-card {
+    margin: 0 20px 12px;
+    padding: 16px;
+    background: #fff;
+    border-radius: 18px;
+    border: 1px solid #f0e4d0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .match-card-row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
+  .match-card-avatar {
+    width: 48px; height: 48px; border-radius: 24px;
+    background: linear-gradient(135deg, #f5a623, #E86B2C);
+    display: flex; align-items: center; justify-content: center; font-size: 26px;
+    flex-shrink: 0;
+  }
+  .match-card-info { flex: 1; }
+  .match-card-name { font-size: 14px; font-weight: 800; color: #3d2b1a; }
+  .match-card-meta { font-size: 11px; color: #b8956a; margin-bottom: 6px; }
+  .match-card-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+  .match-card-tag {
+    font-size: 9px; padding: 2px 8px;
+    background: #f0e4d0; border-radius: 100px;
+    color: #8a6a4a; font-weight: 600;
+  }
+  .match-card-score { text-align: center; }
+  .match-score-num { font-size: 18px; font-weight: 900; color: #E86B2C; }
+  .match-score-box {
+    background: #fff8f0; border: 1px solid #f5a623;
+    border-radius: 10px; padding: 4px 8px;
+  }
+  .match-score-label { font-size: 9px; color: #b8956a; }
+  .btn-follow {
+    width: 100%; padding: 9px; border-radius: 12px;
+    background: #E86B2C; color: #fff;
+    border: none; font-size: 12px; font-weight: 800; font-family: inherit;
+    box-shadow: 0 3px 10px rgba(232,107,44,0.35);
+  }
+
+  /* ===== JOURNAL ===== */
+  .journal-header { padding: 12px 20px 8px; }
+  .journal-title { font-size: 22px; font-weight: 900; color: #3d2b1a; }
+  .journal-sub { font-size: 12px; color: #b8956a; font-weight: 600; }
+
+  .journal-datebar {
+    margin: 6px 20px 14px;
+    padding: 11px 16px;
+    background: linear-gradient(135deg, #fff8f0, #fff0e0);
+    border-radius: 14px; border: 1px solid #f5d4a8;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .journal-date { font-size: 12px; font-weight: 700; color: #6b4c2a; }
+  .journal-streak { font-size: 12px; font-weight: 800; color: #E86B2C; }
+
+  .journal-card {
+    margin: 0 20px 12px;
+    padding: 15px;
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #f0e4d0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .journal-q-num { font-size: 11px; font-weight: 700; color: #E86B2C; margin-bottom: 5px; }
+  .journal-q-text { font-size: 13px; font-weight: 700; color: #3d2b1a; margin-bottom: 10px; line-height: 1.5; }
+  .journal-input {
+    width: 100%; height: 62px;
+    background: #faf6f0; border: 1px solid #e8d8c4;
+    border-radius: 10px; padding: 8px 10px;
+    font-size: 12px; color: #9a8070;
+    font-family: inherit; resize: none;
+    display: flex; align-items: flex-start;
+    line-height: 1.6;
+  }
+  .btn-submit {
+    margin: 0 20px 20px;
+    width: calc(100% - 40px);
+    padding: 12px;
+    background: #E86B2C; color: #fff;
+    border: none; border-radius: 14px;
+    font-size: 13px; font-weight: 800; font-family: inherit;
+    box-shadow: 0 4px 14px rgba(232,107,44,0.4);
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-title">
+  <h1>🐾 寵物 App — UI 視覺稿</h1>
+  <p>MVP 四大核心頁面設計 · 溫暖焦糖色系</p>
+</div>
+
+<div class="screens-grid">
+
+  <!-- ====== SCREEN 1: HOME ====== -->
+  <div class="screen-wrapper">
+    <div class="screen-label">01 · 首頁</div>
+    <div class="phone">
+      <div class="status-bar">
+        <span>9:41</span>
+        <span>●●●● WiFi 🔋</span>
+      </div>
+      <div class="screen-content">
+        <div class="home-header">
+          <div>
+            <div class="greeting-sub">早安，小花主人 👋</div>
+            <div class="greeting-main">今天還沒打卡！</div>
+          </div>
+          <div class="avatar-circle">🐕</div>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-item">
+            <div class="stat-value" style="color:#f5c842">🔥 12</div>
+            <div class="stat-label">連續打卡</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-value" style="color:#fff">3,240</div>
+            <div class="stat-label">總積分</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-value" style="color:#7be8a0">#47</div>
+            <div class="stat-label">台南排名</div>
+          </div>
+        </div>
+
+        <div class="checkin-card">
+          <div class="checkin-title">📸 今日打卡任務</div>
+          <div class="checkin-task">幫小花拍一張今天的照片</div>
+          <div class="tag-row">
+            <span class="tag">🌅 早安照</span>
+            <span class="tag">🍽️ 用餐</span>
+            <span class="tag">🛌 午睡</span>
+            <span class="tag">🤳 合照</span>
+          </div>
+          <button class="btn-orange">+ 10 pts　上傳打卡照片</button>
+        </div>
+
+        <div class="feed-label">朋友動態</div>
+
+        <div class="feed-card">
+          <div class="feed-header">
+            <div class="feed-user">
+              <div class="user-avatar">🐕</div>
+              <div>
+                <div class="user-name">柚子 · Mina</div>
+                <div class="user-time">8 分鐘前</div>
+              </div>
+            </div>
+            <div class="feed-tag-badge">早安打卡</div>
+          </div>
+          <div class="feed-photo">🌄</div>
+          <div class="feed-caption">早安！今天的散步超開心</div>
+          <div class="feed-footer">
+            <button class="like-btn">🤍 24</button>
+            <span class="comment-btn">💬 留言</span>
+          </div>
+        </div>
+
+        <div class="feed-card">
+          <div class="feed-header">
+            <div class="feed-user">
+              <div class="user-avatar">🐱</div>
+              <div>
+                <div class="user-name">奶油 · Kevin</div>
+                <div class="user-time">32 分鐘前</div>
+              </div>
+            </div>
+            <div class="feed-tag-badge">用餐紀錄</div>
+          </div>
+          <div class="feed-photo">🍽️</div>
+          <div class="feed-caption">今天換了新飼料，牠吃很開心</div>
+          <div class="feed-footer">
+            <button class="like-btn">🤍 17</button>
+            <span class="comment-btn">💬 留言</span>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item">
+          <div class="nav-pill active">🏠</div>
+          <div class="nav-label active">首頁</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-pill">🏆</div>
+          <div class="nav-label">排行</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-pill">🐾</div>
+          <div class="nav-label">配對</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-pill">📝</div>
+          <div class="nav-label">日記</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SCREEN 2: LEADERBOARD ====== -->
+  <div class="screen-wrapper">
+    <div class="screen-label">02 · 排行榜</div>
+    <div class="phone">
+      <div class="status-bar">
+        <span>9:41</span>
+        <span>●●●● WiFi 🔋</span>
+      </div>
+      <div class="screen-content">
+        <div class="lb-header">
+          <div class="lb-title">🏆 排行榜</div>
+          <div class="lb-sub">本週台南柴柴排行</div>
+        </div>
+
+        <div class="tab-row">
+          <button class="tab active">地區</button>
+          <button class="tab inactive">品種</button>
+          <button class="tab inactive">全台</button>
+          <button class="tab inactive">新星</button>
+        </div>
+
+        <div class="sponsor-bar">
+          <span class="sponsor-left">冠名贊助</span>
+          <span class="sponsor-right">Royal Canin 台南柴柴週</span>
+        </div>
+
+        <div class="podium">
+          <!-- 2nd -->
+          <div class="podium-item">
+            <div class="podium-avatar">🐱</div>
+            <div class="podium-name">奶油</div>
+            <div class="podium-pts">4,310 pts</div>
+            <div class="podium-block" style="height:90px; background: linear-gradient(180deg, #e8d4b8, #c4a878);">🥈</div>
+          </div>
+          <!-- 1st -->
+          <div class="podium-item">
+            <div class="podium-avatar">🐕</div>
+            <div class="podium-name">柚子</div>
+            <div class="podium-pts">4,820 pts</div>
+            <div class="podium-block" style="height:120px; background: linear-gradient(180deg, #f5c842, #E86B2C);">🥇</div>
+          </div>
+          <!-- 3rd -->
+          <div class="podium-item">
+            <div class="podium-avatar">🐶</div>
+            <div class="podium-name">麻糬</div>
+            <div class="podium-pts">3,990 pts</div>
+            <div class="podium-block" style="height:75px; background: linear-gradient(180deg, #e8d4b8, #c4a878);">🥉</div>
+          </div>
+        </div>
+
+        <div class="rank-list">
+          <div class="rank-item" style="background: linear-gradient(135deg, #fff8e8, #fff0d4); border: 1px solid #f5c842;">
+            <div class="rank-num" style="color:#f5c842">#1</div>
+            <div class="rank-avatar">🐕</div>
+            <div class="rank-info">
+              <div class="rank-name">柚子 <span style="font-size:10px;color:#b8956a;font-weight:600">· Mina</span></div>
+              <div class="rank-meta">
+                <span class="rank-region">台南</span>
+                <span class="rank-streak">🔥 23天</span>
+              </div>
+            </div>
+            <div class="rank-pts">4,820</div>
+          </div>
+          <div class="rank-item" style="background:#fff">
+            <div class="rank-num">#2</div>
+            <div class="rank-avatar">🐱</div>
+            <div class="rank-info">
+              <div class="rank-name">奶油 <span style="font-size:10px;color:#b8956a;font-weight:600">· Kevin</span></div>
+              <div class="rank-meta">
+                <span class="rank-region">台北</span>
+                <span class="rank-streak">🔥 18天</span>
+              </div>
+            </div>
+            <div class="rank-pts">4,310</div>
+          </div>
+          <div class="rank-item" style="background:#fff">
+            <div class="rank-num">#3</div>
+            <div class="rank-avatar">🐶</div>
+            <div class="rank-info">
+              <div class="rank-name">麻糬 <span style="font-size:10px;color:#b8956a;font-weight:600">· Suki</span></div>
+              <div class="rank-meta">
+                <span class="rank-region">台南</span>
+                <span class="rank-streak">🔥 31天</span>
+              </div>
+            </div>
+            <div class="rank-pts">3,990</div>
+          </div>
+          <div class="rank-item" style="background:#fff">
+            <div class="rank-num">#4</div>
+            <div class="rank-avatar">🐈</div>
+            <div class="rank-info">
+              <div class="rank-name">豆腐 <span style="font-size:10px;color:#b8956a;font-weight:600">· Allen</span></div>
+              <div class="rank-meta">
+                <span class="rank-region">高雄</span>
+                <span class="rank-streak">🔥 9天</span>
+              </div>
+            </div>
+            <div class="rank-pts">3,640</div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item">
+          <div class="nav-pill">🏠</div>
+          <div class="nav-label">首頁</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-pill active">🏆</div>
+          <div class="nav-label active">排行</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-pill">🐾</div>
+          <div class="nav-label">配對</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-pill">📝</div>
+          <div class="nav-label">日記</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SCREEN 3: MATCH ====== -->
+  <div class="screen-wrapper">
+    <div class="screen-label">03 · 配對</div>
+    <div class="phone">
+      <div class="status-bar">
+        <span>9:41</span>
+        <span>●●●● WiFi 🔋</span>
+      </div>
+      <div class="screen-content">
+        <div class="match-header">
+          <div class="match-title">🐾 為你配對</div>
+          <div class="match-sub">根據你的飼養習慣推薦</div>
+        </div>
+
+        <div class="match-hero">
+          <div class="match-hero-tag">⭐ 本週最強配對</div>
+          <div class="match-hero-body">
+            <div class="match-hero-avatar">🐕</div>
+            <div class="match-hero-info">
+              <div class="match-hero-name">柚子 & Mina</div>
+              <div class="match-hero-meta">台南 · 3歲柴柴 · 4,820 pts</div>
+              <div class="match-tags">
+                <span class="match-tag">同品種</span>
+                <span class="match-tag">同地區</span>
+                <span class="match-tag">早起型</span>
+              </div>
+            </div>
+            <div class="match-score">
+              <div class="match-pct">94%</div>
+              <div class="match-pct-label">相似度</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="match-section-label">更多推薦</div>
+
+        <div class="match-card">
+          <div class="match-card-row">
+            <div class="match-card-avatar">🐶</div>
+            <div class="match-card-info">
+              <div class="match-card-name">麻糬</div>
+              <div class="match-card-meta">Suki · 台南 · 3,990 pts</div>
+              <div class="match-card-tags">
+                <span class="match-card-tag">同品種</span>
+                <span class="match-card-tag">天然糧偏好</span>
+                <span class="match-card-tag">作息相似</span>
+              </div>
+            </div>
+            <div class="match-card-score">
+              <div class="match-score-box">
+                <div class="match-score-num">89%</div>
+                <div class="match-score-label">相似</div>
+              </div>
+            </div>
+          </div>
+          <button class="btn-follow">＋ 追蹤</button>
+        </div>
+
+        <div class="match-card">
+          <div class="match-card-row">
+            <div class="match-card-avatar">🐕‍🦺</div>
+            <div class="match-card-info">
+              <div class="match-card-name">花生</div>
+              <div class="match-card-meta">Yuki · 台中 · 2,840 pts</div>
+              <div class="match-card-tags">
+                <span class="match-card-tag">同品種</span>
+                <span class="match-card-tag">高互動用戶</span>
+              </div>
+            </div>
+            <div class="match-card-score">
+              <div class="match-score-box">
+                <div class="match-score-num">76%</div>
+                <div class="match-score-label">相似</div>
+              </div>
+            </div>
+          </div>
+          <button class="btn-follow">＋ 追蹤</button>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item">
+          <div class="nav-pill">🏠</div>
+          <div class="nav-label">首頁</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-pill">🏆</div>
+          <div class="nav-label">排行</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-pill active">🐾</div>
+          <div class="nav-label active">配對</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-pill">📝</div>
+          <div class="nav-label">日記</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SCREEN 4: JOURNAL ====== -->
+  <div class="screen-wrapper">
+    <div class="screen-label">04 · 日記</div>
+    <div class="phone">
+      <div class="status-bar">
+        <span>9:41</span>
+        <span>●●●● WiFi 🔋</span>
+      </div>
+      <div class="screen-content">
+        <div class="journal-header">
+          <div class="journal-title">📝 今日日記</div>
+          <div class="journal-sub">寫完獲得 +20 pts</div>
+        </div>
+
+        <div class="journal-datebar">
+          <span class="journal-date">📅 2025年3月12日</span>
+          <span class="journal-streak">🔥 連續 12 天</span>
+        </div>
+
+        <div class="journal-card">
+          <div class="journal-q-num">Q1</div>
+          <div class="journal-q-text">今天你的寵物讓你最開心的一件事是？</div>
+          <div class="journal-input" style="display:block; overflow:hidden; color:#c4a880; font-style:italic; font-size:12px; line-height:1.6; padding:8px 10px;">寫下你的想法...</div>
+        </div>
+
+        <div class="journal-card">
+          <div class="journal-q-num">Q2</div>
+          <div class="journal-q-text">你覺得牠今天的心情如何？為什麼？</div>
+          <div class="journal-input" style="display:block; overflow:hidden; color:#c4a880; font-style:italic; font-size:12px; line-height:1.6; padding:8px 10px;">寫下你的想法...</div>
+        </div>
+
+        <div class="journal-card">
+          <div class="journal-q-num">Q3</div>
+          <div class="journal-q-text">你們今天有什麼特別的互動嗎？</div>
+          <div class="journal-input" style="display:block; overflow:hidden; color:#c4a880; font-style:italic; font-size:12px; line-height:1.6; padding:8px 10px;">寫下你的想法...</div>
+        </div>
+
+        <button class="btn-submit">完成今日日記 ＋20 pts</button>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item">
+          <div class="nav-pill">🏠</div>
+          <div class="nav-label">首頁</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-pill">🏆</div>
+          <div class="nav-label">排行</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-pill">🐾</div>
+          <div class="nav-label">配對</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-pill active">📝</div>
+          <div class="nav-label active">日記</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div style="text-align:center; margin-top:40px; color:#6b4c2a; font-size:12px; font-weight:600;">
+  🐾 寵物 App MVP UI 視覺稿 · 溫暖焦糖色系設計
+</div>
+
+</body>
+</html>
